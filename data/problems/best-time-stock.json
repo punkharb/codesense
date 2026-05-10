@@ -1,0 +1,50 @@
+{
+  "id": "best-time-stock",
+  "source": "curated",
+  "title": "Best Time to Buy and Sell Stock",
+  "difficulty": "easy",
+  "tags": ["arrays", "dynamic-programming", "greedy"],
+  "language": "typescript",
+  "functionName": "maxProfit",
+  "description": "You are given an array `prices` where `prices[i]` is the price of a given stock on day `i`. Choose a single day to buy and a different, later day to sell. Return the maximum profit you can achieve. If no profit is possible, return 0. You must buy before you sell.",
+  "examples": [
+    { "input": "[7, 1, 5, 3, 6, 4]", "output": "5", "explanation": "Buy on day 2 (price 1), sell on day 5 (price 6). Profit = 5." },
+    { "input": "[7, 6, 4, 3, 1]", "output": "0", "explanation": "Prices only fall — no profitable trade." },
+    { "input": "[2, 4, 1]", "output": "2" }
+  ],
+  "starterCode": "export function maxProfit(prices: number[]): number {\n  // your code here\n  return 0;\n}\n",
+  "startersByLang": {
+    "typescript": "export function maxProfit(prices: number[]): number {\n  // your code here\n  return 0;\n}\n",
+    "javascript": "function maxProfit(prices) {\n  // your code here\n  return 0;\n}\nmodule.exports.maxProfit = maxProfit;\n",
+    "python": "def maxProfit(prices):\n    # your code here\n    return 0\n",
+    "java": "public class Solution {\n  public static int maxProfit(int[] prices) {\n    // your code here\n    return 0;\n  }\n}\n"
+  },
+  "testCases": [
+    { "id": "t1", "input": [[7, 1, 5, 3, 6, 4]], "expected": 5, "hidden": false },
+    { "id": "t2", "input": [[7, 6, 4, 3, 1]], "expected": 0, "hidden": false, "description": "monotonic decreasing" },
+    { "id": "t3", "input": [[2, 4, 1]], "expected": 2, "hidden": false },
+    { "id": "t4", "input": [[]], "expected": 0, "hidden": true, "description": "empty" },
+    { "id": "t5", "input": [[5]], "expected": 0, "hidden": true, "description": "single day" },
+    { "id": "t6", "input": [[1, 2, 3, 4, 5]], "expected": 4, "hidden": true, "description": "monotonic increasing" },
+    { "id": "t7", "input": [[3, 3, 3, 3]], "expected": 0, "hidden": true, "description": "flat" },
+    { "id": "t8", "input": [[2, 1, 2, 0, 1]], "expected": 1, "hidden": true, "description": "min appears late" },
+    { "id": "t9", "input": [[1, 2, 4, 2, 5, 7, 2, 4, 9, 0]], "expected": 8, "hidden": true, "description": "large with dip" }
+  ],
+  "rubric": {
+    "dimensions": {
+      "correctness": 50,
+      "complexity": 15,
+      "readability": 10,
+      "edgeCases": 15,
+      "idiomatic": 10
+    },
+    "expectedComplexity": { "time": "O(n)", "space": "O(1)" },
+    "insights": [
+      { "id": "running-min", "description": "Tracks the minimum price seen so far in a single pass — eliminates the O(n²) brute-force pair search by reframing 'best buy day' as a running minimum", "weight": 30 },
+      { "id": "buy-before-sell-invariant", "description": "Updates the minimum BEFORE computing today's potential profit (or after, with care) — preserves the 'buy strictly before sell' constraint without an explicit index check", "weight": 25 },
+      { "id": "non-negative-floor", "description": "Initializes max profit to 0 (not -Infinity) — naturally returns 0 when prices only fall, without a separate 'is any profit possible?' check", "weight": 20 },
+      { "id": "single-pass-constant-space", "description": "Uses O(1) auxiliary memory — only two scalars (min-so-far, max-profit) instead of an array of differences or a DP table", "weight": 15 },
+      { "id": "edge-cases-degenerate", "description": "Empty arrays and single-day arrays return 0 naturally — the loop simply doesn't execute the comparison branch", "weight": 10 }
+    ]
+  }
+}

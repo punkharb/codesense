@@ -1,0 +1,40 @@
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# Local env files
+.env
+.env.local
+apps/*/.env
+apps/*/.env.local
+
+# Local DB + dev artefacts
+data/codesense.db
+data/codesense.db-journal
+data/*.db
+data/*.db-journal
+data/*.db-shm
+data/*.db-wal
+data/backups/
+data/auth-links.log
+data/test-submit.json
+data/codesense.db.pre-sprint2-backup
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# TS build
+*.tsbuildinfo

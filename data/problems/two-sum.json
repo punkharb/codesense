@@ -1,0 +1,47 @@
+{
+  "id": "two-sum",
+  "source": "curated",
+  "title": "Two Sum",
+  "difficulty": "easy",
+  "tags": ["arrays", "hashmap"],
+  "language": "typescript",
+  "functionName": "twoSum",
+  "description": "Given an array of integers `nums` and an integer `target`, return the indices of the two numbers that add up to `target`. You may assume each input has exactly one answer, and you may not use the same index twice. Return the indices in ascending order.",
+  "examples": [
+    { "input": "nums = [2, 7, 11, 15], target = 9", "output": "[0, 1]" },
+    { "input": "nums = [3, 2, 4], target = 6", "output": "[1, 2]" },
+    { "input": "nums = [3, 3], target = 6", "output": "[0, 1]" }
+  ],
+  "starterCode": "export function twoSum(nums: number[], target: number): [number, number] {\n  // your code here\n  return [0, 0];\n}\n",
+  "startersByLang": {
+    "typescript": "export function twoSum(nums: number[], target: number): [number, number] {\n  // your code here\n  return [0, 0];\n}\n",
+    "javascript": "function twoSum(nums, target) {\n  // your code here\n  return [0, 0];\n}\nmodule.exports.twoSum = twoSum;\n",
+    "python": "def twoSum(nums, target):\n    # your code here\n    return [0, 0]\n",
+    "java": "public class Solution {\n  public static int[] twoSum(int[] nums, int target) {\n    // your code here\n    return new int[]{0, 0};\n  }\n}\n"
+  },
+  "testCases": [
+    { "id": "t1", "input": [[2, 7, 11, 15], 9], "expected": [0, 1], "hidden": false, "description": "basic" },
+    { "id": "t2", "input": [[3, 2, 4], 6], "expected": [1, 2], "hidden": false },
+    { "id": "t3", "input": [[3, 3], 6], "expected": [0, 1], "hidden": false, "description": "duplicates" },
+    { "id": "t4", "input": [[-1, -2, -3, -4, -5], -8], "expected": [2, 4], "hidden": true, "description": "negatives" },
+    { "id": "t5", "input": [[0, 4, 3, 0], 0], "expected": [0, 3], "hidden": true, "description": "zeros" },
+    { "id": "t6", "input": [[1, 5, 7, 9, 11, 13, 15, 17, 19, 21], 28], "expected": [3, 8], "hidden": true }
+  ],
+  "rubric": {
+    "dimensions": {
+      "correctness": 50,
+      "complexity": 15,
+      "readability": 10,
+      "edgeCases": 15,
+      "idiomatic": 10
+    },
+    "expectedComplexity": { "time": "O(n)", "space": "O(n)" },
+    "insights": [
+      { "id": "complement-lookup", "description": "Reframes the problem as 'have I already seen the complement?' rather than 'find a pair' — turns a search into a lookup", "weight": 25 },
+      { "id": "duplicates-aliasing", "description": "Avoids a value matching itself: checks the map for the complement BEFORE inserting the current element, which makes [3,3]→[0,1] work without special-casing", "weight": 20 },
+      { "id": "ascending-order-natural", "description": "The visit order naturally yields ascending indices ([earlier, later]) — no extra sort or swap needed", "weight": 20 },
+      { "id": "stop-on-first", "description": "Returns immediately on the first match instead of building a list, since the problem guarantees exactly one answer", "weight": 15 },
+      { "id": "memory-vs-time-tradeoff", "description": "Acknowledges the O(n) extra memory for the map is the deliberate cost of avoiding the O(n²) brute force", "weight": 20 }
+    ]
+  }
+}

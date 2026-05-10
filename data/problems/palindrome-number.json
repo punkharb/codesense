@@ -1,0 +1,50 @@
+{
+  "id": "palindrome-number",
+  "source": "curated",
+  "title": "Palindrome Number",
+  "difficulty": "easy",
+  "tags": ["math", "numbers"],
+  "language": "typescript",
+  "functionName": "isPalindromeNumber",
+  "description": "Given an integer `n`, return `true` if it reads the same forwards and backwards in base 10, and `false` otherwise. Negative numbers are never palindromes (the leading minus sign has no trailing match).",
+  "examples": [
+    { "input": "121", "output": "true" },
+    { "input": "-121", "output": "false" },
+    { "input": "10", "output": "false" }
+  ],
+  "starterCode": "export function isPalindromeNumber(n: number): boolean {\n  // your code here\n  return false;\n}\n",
+  "startersByLang": {
+    "typescript": "export function isPalindromeNumber(n: number): boolean {\n  // your code here\n  return false;\n}\n",
+    "javascript": "function isPalindromeNumber(n) {\n  // your code here\n  return false;\n}\nmodule.exports.isPalindromeNumber = isPalindromeNumber;\n",
+    "python": "def isPalindromeNumber(n):\n    # your code here\n    return False\n",
+    "java": "public class Solution {\n  public static boolean isPalindromeNumber(int n) {\n    // your code here\n    return false;\n  }\n}\n"
+  },
+  "testCases": [
+    { "id": "t1", "input": [121], "expected": true, "hidden": false },
+    { "id": "t2", "input": [-121], "expected": false, "hidden": false, "description": "negative" },
+    { "id": "t3", "input": [10], "expected": false, "hidden": false, "description": "trailing zero" },
+    { "id": "t4", "input": [0], "expected": true, "hidden": true, "description": "zero" },
+    { "id": "t5", "input": [7], "expected": true, "hidden": true, "description": "single digit" },
+    { "id": "t6", "input": [1221], "expected": true, "hidden": true, "description": "even length" },
+    { "id": "t7", "input": [12321], "expected": true, "hidden": true, "description": "odd length" },
+    { "id": "t8", "input": [12345], "expected": false, "hidden": true },
+    { "id": "t9", "input": [1000021], "expected": false, "hidden": true, "description": "leading-trailing mismatch" }
+  ],
+  "rubric": {
+    "dimensions": {
+      "correctness": 50,
+      "complexity": 15,
+      "readability": 10,
+      "edgeCases": 15,
+      "idiomatic": 10
+    },
+    "expectedComplexity": { "time": "O(log n)", "space": "O(1)" },
+    "insights": [
+      { "id": "negative-fast-path", "description": "Returns false immediately for negatives without converting or processing further — recognizes that the leading minus has no matching trailing minus", "weight": 20 },
+      { "id": "trailing-zero-trap", "description": "Recognizes that any number ending in 0 (other than 0 itself) cannot be a palindrome, because no palindrome can begin with 0", "weight": 20 },
+      { "id": "half-reverse-trick", "description": "Reverses only half the digits and compares to the remaining half — avoids overflow and cuts work in half versus reversing the full number", "weight": 25 },
+      { "id": "no-string-conversion", "description": "Solves it numerically (via repeated `% 10` and `/ 10`) rather than coercing to a string, using O(1) extra space instead of O(log n)", "weight": 15 },
+      { "id": "odd-length-handling", "description": "Handles odd-length numbers correctly by dividing out the middle digit before comparing — without this, 12321 misclassifies", "weight": 20 }
+    ]
+  }
+}

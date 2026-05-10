@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+coverage
+apps/api/drizzle
+apps/api/dist
+apps/web/dist
+data
+pnpm-lock.yaml

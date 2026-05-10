@@ -1,0 +1,38 @@
+app = "codesense"
+primary_region = "iad"
+
+[build]
+
+[env]
+  PORT = "3000"
+  NODE_ENV = "production"
+  DATABASE_FILE = "/data/codesense.db"
+  CORS_ORIGINS = "https://codesense.fly.dev"
+  PUBLIC_WEB_URL = "https://codesense.fly.dev"
+  AUTH_COOKIE_SECURE = "1"
+  LOG_LEVEL = "info"
+  AI_PROVIDER = "mock"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/health"
+
+[[mounts]]
+  source = "codesense_data"
+  destination = "/data"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512

@@ -1,0 +1,49 @@
+{
+  "id": "contains-duplicate",
+  "source": "curated",
+  "title": "Contains Duplicate",
+  "difficulty": "easy",
+  "tags": ["arrays", "sets", "hashmap"],
+  "language": "typescript",
+  "functionName": "containsDuplicate",
+  "description": "Given an integer array `nums`, return `true` if any value appears at least twice, and `false` if every element is distinct. Empty arrays and single-element arrays should return `false`.",
+  "examples": [
+    { "input": "[1, 2, 3, 1]", "output": "true" },
+    { "input": "[1, 2, 3, 4]", "output": "false" },
+    { "input": "[]", "output": "false" }
+  ],
+  "starterCode": "export function containsDuplicate(nums: number[]): boolean {\n  // your code here\n  return false;\n}\n",
+  "startersByLang": {
+    "typescript": "export function containsDuplicate(nums: number[]): boolean {\n  // your code here\n  return false;\n}\n",
+    "javascript": "function containsDuplicate(nums) {\n  // your code here\n  return false;\n}\nmodule.exports.containsDuplicate = containsDuplicate;\n",
+    "python": "def containsDuplicate(nums):\n    # your code here\n    return False\n",
+    "java": "import java.util.*;\npublic class Solution {\n  public static boolean containsDuplicate(int[] nums) {\n    // your code here\n    return false;\n  }\n}\n"
+  },
+  "testCases": [
+    { "id": "t1", "input": [[1, 2, 3, 1]], "expected": true, "hidden": false, "description": "has dup" },
+    { "id": "t2", "input": [[1, 2, 3, 4]], "expected": false, "hidden": false, "description": "all unique" },
+    { "id": "t3", "input": [[]], "expected": false, "hidden": false, "description": "empty" },
+    { "id": "t4", "input": [[5]], "expected": false, "hidden": true, "description": "single element" },
+    { "id": "t5", "input": [[1, 1, 1, 1]], "expected": true, "hidden": true, "description": "all duplicates" },
+    { "id": "t6", "input": [[-1, -2, -1]], "expected": true, "hidden": true, "description": "negatives" },
+    { "id": "t7", "input": [[0, 0]], "expected": true, "hidden": true, "description": "zeros" },
+    { "id": "t8", "input": [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]], "expected": false, "hidden": true, "description": "large unique" }
+  ],
+  "rubric": {
+    "dimensions": {
+      "correctness": 50,
+      "complexity": 15,
+      "readability": 10,
+      "edgeCases": 15,
+      "idiomatic": 10
+    },
+    "expectedComplexity": { "time": "O(n)", "space": "O(n)" },
+    "insights": [
+      { "id": "set-membership", "description": "Uses a Set to track seen values — turns a quadratic 'compare every pair' problem into a linear 'have I seen this before?' lookup", "weight": 30 },
+      { "id": "early-exit", "description": "Returns true the moment a duplicate is detected — does not finish scanning the rest of the array unnecessarily", "weight": 25 },
+      { "id": "size-shortcut", "description": "Recognizes the equivalence `nums.length !== new Set(nums).size` as a one-liner alternative — concise but trades early-exit for guaranteed full scan", "weight": 15 },
+      { "id": "empty-and-singleton", "description": "Empty and single-element arrays return false naturally — the loop's logic implies it without a guard clause", "weight": 15 },
+      { "id": "no-input-mutation", "description": "Doesn't sort the input in place (which would modify caller's array) — either uses extra storage or operates on a copy if sorting", "weight": 15 }
+    ]
+  }
+}

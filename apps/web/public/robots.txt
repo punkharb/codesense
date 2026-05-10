@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /play/
+Disallow: /result/
+Disallow: /battle/
+Disallow: /history
+
+Sitemap: /sitemap.xml

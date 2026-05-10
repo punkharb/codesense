@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1778166379014,
+      "tag": "0000_useful_silk_fever",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1778168557397,
+      "tag": "0001_reflective_nico_minoru",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1778395103865,
+      "tag": "0002_uneven_the_hood",
+      "breakpoints": true
+    }
+  ]
+}

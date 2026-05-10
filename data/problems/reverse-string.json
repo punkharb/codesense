@@ -1,0 +1,48 @@
+{
+  "id": "reverse-string",
+  "source": "curated",
+  "title": "Reverse String",
+  "difficulty": "easy",
+  "tags": ["strings", "two-pointer"],
+  "language": "typescript",
+  "functionName": "reverseString",
+  "description": "Given a string `s`, return a new string with the characters in reverse order. Handle empty strings and single characters correctly.",
+  "examples": [
+    { "input": "\"hello\"", "output": "\"olleh\"" },
+    { "input": "\"AB\"", "output": "\"BA\"" },
+    { "input": "\"\"", "output": "\"\"" }
+  ],
+  "starterCode": "export function reverseString(s: string): string {\n  // your code here\n  return \"\";\n}\n",
+  "startersByLang": {
+    "typescript": "export function reverseString(s: string): string {\n  // your code here\n  return \"\";\n}\n",
+    "javascript": "function reverseString(s) {\n  // your code here\n  return \"\";\n}\nmodule.exports.reverseString = reverseString;\n",
+    "python": "def reverseString(s):\n    # your code here\n    return \"\"\n",
+    "java": "public class Solution {\n  public static String reverseString(String s) {\n    // your code here\n    return \"\";\n  }\n}\n"
+  },
+  "testCases": [
+    { "id": "t1", "input": ["hello"], "expected": "olleh", "hidden": false },
+    { "id": "t2", "input": ["AB"], "expected": "BA", "hidden": false },
+    { "id": "t3", "input": [""], "expected": "", "hidden": false, "description": "empty" },
+    { "id": "t4", "input": ["a"], "expected": "a", "hidden": true, "description": "single char" },
+    { "id": "t5", "input": ["racecar"], "expected": "racecar", "hidden": true, "description": "palindrome" },
+    { "id": "t6", "input": ["The quick brown fox"], "expected": "xof nworb kciuq ehT", "hidden": true, "description": "spaces" },
+    { "id": "t7", "input": ["12345"], "expected": "54321", "hidden": true, "description": "digits" }
+  ],
+  "rubric": {
+    "dimensions": {
+      "correctness": 50,
+      "complexity": 15,
+      "readability": 10,
+      "edgeCases": 15,
+      "idiomatic": 10
+    },
+    "expectedComplexity": { "time": "O(n)", "space": "O(n)" },
+    "insights": [
+      { "id": "two-pointer-or-fold", "description": "Either swaps with two pointers moving inward, or folds characters from end-to-start in a single pass — both express the inversion without branching", "weight": 25 },
+      { "id": "string-immutability", "description": "Acknowledges that TypeScript strings are immutable: collects characters into an array (or accumulator) and joins once, rather than concatenating in a hot loop and producing O(n²) work", "weight": 25 },
+      { "id": "edge-cases-natural", "description": "Empty and single-character inputs are handled implicitly by the loop bounds, with no special branches needed", "weight": 20 },
+      { "id": "no-input-mutation", "description": "Treats the input as read-only — builds and returns a new value rather than reassigning to the parameter or producing side effects", "weight": 15 },
+      { "id": "linear-time-bound", "description": "Runs in O(n) time and at most O(n) extra space — avoids the quadratic trap of `result = result + s[i]` in some languages", "weight": 15 }
+    ]
+  }
+}

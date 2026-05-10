@@ -1,0 +1,65 @@
+{
+  "id": "group-anagrams",
+  "source": "curated",
+  "title": "Group Anagrams",
+  "difficulty": "medium",
+  "tags": ["hashmap", "strings", "sorting"],
+  "language": "typescript",
+  "functionName": "groupAnagrams",
+  "description": "Given an array of strings `words`, group the strings that are anagrams of each other into the same sub-array. The order between groups does not matter, and the order within a group does not matter — but each group must be returned in the order its first member appeared in the input. The first group in the output is the one whose first-seen member appeared earliest.",
+  "examples": [
+    {
+      "input": "['eat', 'tea', 'tan', 'ate', 'nat', 'bat']",
+      "output": "[['eat','tea','ate'], ['tan','nat'], ['bat']]"
+    },
+    { "input": "['']", "output": "[['']]" }
+  ],
+  "starterCode": "export function groupAnagrams(words: string[]): string[][] {\n  // your code here\n  return [];\n}\n",
+  "startersByLang": {
+    "typescript": "export function groupAnagrams(words: string[]): string[][] {\n  // your code here\n  return [];\n}\n",
+    "javascript": "function groupAnagrams(words) {\n  // your code here\n  return [];\n}\nmodule.exports.groupAnagrams = groupAnagrams;\n",
+    "python": "def groupAnagrams(words):\n    # your code here\n    return []\n",
+    "java": "import java.util.*;\npublic class Solution {\n  public static String[][] groupAnagrams(String[] words) {\n    // your code here\n    return new String[0][];\n  }\n}\n"
+  },
+  "testCases": [
+    {
+      "id": "t1",
+      "input": [["eat", "tea", "tan", "ate", "nat", "bat"]],
+      "expected": [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]],
+      "hidden": false
+    },
+    { "id": "t2", "input": [[""]], "expected": [[""]], "hidden": false, "description": "empty string" },
+    { "id": "t3", "input": [["a"]], "expected": [["a"]], "hidden": false, "description": "single" },
+    {
+      "id": "t4",
+      "input": [["abc", "cba", "bca"]],
+      "expected": [["abc", "cba", "bca"]],
+      "hidden": true,
+      "description": "all same group"
+    },
+    {
+      "id": "t5",
+      "input": [["a", "b", "c"]],
+      "expected": [["a"], ["b"], ["c"]],
+      "hidden": true,
+      "description": "all different groups"
+    }
+  ],
+  "rubric": {
+    "dimensions": {
+      "correctness": 50,
+      "complexity": 15,
+      "readability": 10,
+      "edgeCases": 15,
+      "idiomatic": 10
+    },
+    "expectedComplexity": { "time": "O(n * k log k)", "space": "O(n * k)" },
+    "insights": [
+      { "id": "canonical-form", "description": "Maps each word to a canonical representation (sorted chars, or 26-int char-count tuple) so anagrams collide on the same key — the central insight that turns a comparison problem into a hashing problem", "weight": 30 },
+      { "id": "key-cost-tradeoff", "description": "Considers the cost of the canonical form: sorted-chars is O(k log k) per word but trivial code; count-tuple is O(k) but adds bookkeeping. Either is correct; the choice is a judgment call worth being explicit about", "weight": 20 },
+      { "id": "stable-group-order", "description": "Group ORDER follows first-appearance — uses a Map (preserves insertion order) rather than a plain object or unordered structure", "weight": 20 },
+      { "id": "intra-group-order", "description": "Within a group, words stay in their original input order — Map+array push is naturally stable, so no extra sort is needed", "weight": 15 },
+      { "id": "empty-string-pairs-with-itself", "description": "The empty string maps to canonical '' and pairs with other empties — a subtle case worth noticing rather than special-casing", "weight": 15 }
+    ]
+  }
+}

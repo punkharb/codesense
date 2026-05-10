@@ -1,0 +1,47 @@
+{
+  "id": "dedupe-list",
+  "source": "curated",
+  "title": "Deduplicate List Preserving Order",
+  "difficulty": "easy",
+  "tags": ["arrays", "sets"],
+  "language": "typescript",
+  "functionName": "dedupe",
+  "description": "Given an array of strings, return a new array with duplicates removed, preserving the order of first appearance. Compare values case-insensitively after trimming whitespace. The returned values should be the trimmed (but not lowercased) form of each first occurrence.",
+  "examples": [
+    { "input": "['a@x.com', 'b@x.com', 'A@X.com']", "output": "['a@x.com', 'b@x.com']" },
+    { "input": "['  c@y.com  ', 'c@y.com']", "output": "['c@y.com']" },
+    { "input": "[]", "output": "[]" }
+  ],
+  "starterCode": "export function dedupe(input: string[]): string[] {\n  // your code here\n  return [];\n}\n",
+  "startersByLang": {
+    "typescript": "export function dedupe(input: string[]): string[] {\n  // your code here\n  return [];\n}\n",
+    "javascript": "function dedupe(input) {\n  // your code here\n  return [];\n}\nmodule.exports.dedupe = dedupe;\n",
+    "python": "def dedupe(input):\n    # your code here\n    return []\n",
+    "java": "import java.util.*;\npublic class Solution {\n  public static String[] dedupe(String[] input) {\n    // your code here\n    return new String[0];\n  }\n}\n"
+  },
+  "testCases": [
+    { "id": "t1", "input": [["a@x.com", "b@x.com", "A@X.com"]], "expected": ["a@x.com", "b@x.com"], "hidden": false, "description": "case-insensitive" },
+    { "id": "t2", "input": [["  c@y.com  ", "c@y.com"]], "expected": ["c@y.com"], "hidden": false, "description": "whitespace" },
+    { "id": "t3", "input": [[]], "expected": [], "hidden": false, "description": "empty" },
+    { "id": "t4", "input": [["x", "y", "z"]], "expected": ["x", "y", "z"], "hidden": true, "description": "all unique" },
+    { "id": "t5", "input": [["a", "a", "a"]], "expected": ["a"], "hidden": true, "description": "all dupes" },
+    { "id": "t6", "input": [["FOO", "foo", "Foo", "BAR"]], "expected": ["FOO", "BAR"], "hidden": true, "description": "preserves first-seen casing" }
+  ],
+  "rubric": {
+    "dimensions": {
+      "correctness": 50,
+      "complexity": 15,
+      "readability": 10,
+      "edgeCases": 15,
+      "idiomatic": 10
+    },
+    "expectedComplexity": { "time": "O(n)", "space": "O(n)" },
+    "insights": [
+      { "id": "two-keys", "description": "Distinguishes the COMPARISON key (lowercased + trimmed) from the OUTPUT value (trimmed but original casing) — the requirement explicitly diverges and the solution must not collapse them", "weight": 30 },
+      { "id": "normalize-once-cache", "description": "Computes the normalized form once per element and stores only that in the Set — avoids re-normalizing the entire output array on every comparison (the n² trap)", "weight": 20 },
+      { "id": "preserve-first-seen", "description": "First-occurrence semantics: when 'FOO', 'foo', 'Foo' come in that order, the FIRST one wins — not the last, not the lowercased form", "weight": 25 },
+      { "id": "no-mutation", "description": "Treats the input as read-only; builds a new array rather than splicing/sorting in place", "weight": 15 },
+      { "id": "early-empty", "description": "The empty case is implicitly correct — no special-casing needed if the loop is well-formed", "weight": 10 }
+    ]
+  }
+}

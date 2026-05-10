@@ -1,0 +1,80 @@
+{
+  "id": "merge-intervals",
+  "source": "curated",
+  "title": "Merge Intervals",
+  "difficulty": "medium",
+  "tags": ["arrays", "sorting", "intervals"],
+  "language": "typescript",
+  "functionName": "merge",
+  "description": "Given an array of intervals where intervals[i] = [start, end], merge all overlapping intervals and return an array of the non-overlapping intervals that cover all the intervals in the input. Intervals are inclusive on both ends. The result must be sorted by start.",
+  "examples": [
+    {
+      "input": "[[1,3], [2,6], [8,10], [15,18]]",
+      "output": "[[1,6], [8,10], [15,18]]",
+      "explanation": "[1,3] and [2,6] overlap, merge into [1,6]"
+    },
+    { "input": "[[1,4], [4,5]]", "output": "[[1,5]]", "explanation": "touching counts as overlap" },
+    { "input": "[]", "output": "[]" }
+  ],
+  "starterCode": "export function merge(intervals: number[][]): number[][] {\n  // your code here\n  return [];\n}\n",
+  "startersByLang": {
+    "typescript": "export function merge(intervals: number[][]): number[][] {\n  // your code here\n  return [];\n}\n",
+    "javascript": "function merge(intervals) {\n  // your code here\n  return [];\n}\nmodule.exports.merge = merge;\n",
+    "python": "def merge(intervals):\n    # your code here\n    return []\n",
+    "java": "public class Solution {\n  public static int[][] merge(int[][] intervals) {\n    // your code here\n    return new int[0][];\n  }\n}\n"
+  },
+  "testCases": [
+    {
+      "id": "t1",
+      "input": [[[1, 3], [2, 6], [8, 10], [15, 18]]],
+      "expected": [[1, 6], [8, 10], [15, 18]],
+      "hidden": false
+    },
+    {
+      "id": "t2",
+      "input": [[[1, 4], [4, 5]]],
+      "expected": [[1, 5]],
+      "hidden": false,
+      "description": "touching merges"
+    },
+    { "id": "t3", "input": [[]], "expected": [], "hidden": false, "description": "empty" },
+    {
+      "id": "t4",
+      "input": [[[5, 7], [1, 3]]],
+      "expected": [[1, 3], [5, 7]],
+      "hidden": true,
+      "description": "unsorted input"
+    },
+    {
+      "id": "t5",
+      "input": [[[1, 10], [2, 3], [4, 5]]],
+      "expected": [[1, 10]],
+      "hidden": true,
+      "description": "fully contained"
+    },
+    {
+      "id": "t6",
+      "input": [[[1, 1]]],
+      "expected": [[1, 1]],
+      "hidden": true,
+      "description": "single point"
+    }
+  ],
+  "rubric": {
+    "dimensions": {
+      "correctness": 50,
+      "complexity": 15,
+      "readability": 10,
+      "edgeCases": 15,
+      "idiomatic": 10
+    },
+    "expectedComplexity": { "time": "O(n log n)", "space": "O(n)" },
+    "insights": [
+      { "id": "sort-makes-it-linear", "description": "Sorting by start collapses an O(n²) all-pairs check into O(n log n) sort + O(n) merge — the sort isn't optional bookkeeping, it's what makes the problem tractable", "weight": 25 },
+      { "id": "merge-via-end-extension", "description": "Merging is just 'extend the end of the current interval to max(current.end, next.end)' — captures the case where one interval is fully contained in another without a separate branch", "weight": 25 },
+      { "id": "touching-is-overlapping", "description": "[1,4] and [4,5] merge to [1,5]: the inclusive-endpoint convention means equal end/start counts as overlap. Easy to use `<` instead of `<=` and silently break this case", "weight": 20 },
+      { "id": "no-mutation-of-input", "description": "Sorts a COPY of the input rather than mutating the caller's array — surprising side effects are a real production hazard with this pattern", "weight": 15 },
+      { "id": "single-element-group", "description": "An interval that doesn't merge with anything still has to land in the output as-is — tested by [[1,1]] and the trailing interval after the loop", "weight": 15 }
+    ]
+  }
+}

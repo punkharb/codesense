@@ -1,0 +1,51 @@
+{
+  "id": "valid-parens",
+  "source": "curated",
+  "title": "Valid Parentheses",
+  "difficulty": "easy",
+  "tags": ["stack", "strings"],
+  "language": "typescript",
+  "functionName": "isValid",
+  "description": "Given a string `s` containing only the characters '(', ')', '{', '}', '[' and ']', determine if the input is valid. The string is valid if open brackets are closed by the same type of brackets, and open brackets are closed in the correct order. The empty string is valid.",
+  "examples": [
+    { "input": "\"()\"", "output": "true" },
+    { "input": "\"()[]{}\"", "output": "true" },
+    { "input": "\"(]\"", "output": "false" },
+    { "input": "\"([)]\"", "output": "false" },
+    { "input": "\"\"", "output": "true" }
+  ],
+  "starterCode": "export function isValid(s: string): boolean {\n  // your code here\n  return false;\n}\n",
+  "startersByLang": {
+    "typescript": "export function isValid(s: string): boolean {\n  // your code here\n  return false;\n}\n",
+    "javascript": "function isValid(s) {\n  // your code here\n  return false;\n}\nmodule.exports.isValid = isValid;\n",
+    "python": "def isValid(s):\n    # your code here\n    return False\n",
+    "java": "public class Solution {\n  public static boolean isValid(String s) {\n    // your code here\n    return false;\n  }\n}\n"
+  },
+  "testCases": [
+    { "id": "t1", "input": ["()"], "expected": true, "hidden": false },
+    { "id": "t2", "input": ["()[]{}"], "expected": true, "hidden": false },
+    { "id": "t3", "input": ["(]"], "expected": false, "hidden": false, "description": "wrong type" },
+    { "id": "t4", "input": ["([)]"], "expected": false, "hidden": false, "description": "interleaved" },
+    { "id": "t5", "input": [""], "expected": true, "hidden": true, "description": "empty" },
+    { "id": "t6", "input": ["{[]}"], "expected": true, "hidden": true, "description": "nested" },
+    { "id": "t7", "input": ["("], "expected": false, "hidden": true, "description": "unclosed" },
+    { "id": "t8", "input": [")"], "expected": false, "hidden": true, "description": "extra close" }
+  ],
+  "rubric": {
+    "dimensions": {
+      "correctness": 50,
+      "complexity": 15,
+      "readability": 10,
+      "edgeCases": 15,
+      "idiomatic": 10
+    },
+    "expectedComplexity": { "time": "O(n)", "space": "O(n)" },
+    "insights": [
+      { "id": "bracket-pairs-as-data", "description": "Models bracket pairs as a lookup table (e.g. ')'→'(') rather than a chain of if/else — keeps the matching logic data-driven and extensible to more bracket types", "weight": 25 },
+      { "id": "two-failure-modes", "description": "Recognizes there are TWO distinct failure modes: a closer with no matching opener (empty stack) AND a closer that mismatches the top — both must be checked before popping", "weight": 25 },
+      { "id": "final-emptiness-check", "description": "Captures the third failure mode: leftover openers at end mean the string was never closed — easy to forget when focused on the close-bracket cases", "weight": 20 },
+      { "id": "early-exit-on-failure", "description": "Returns false the instant a mismatch is found — doesn't wastefully process the rest of the string", "weight": 15 },
+      { "id": "empty-string-valid", "description": "Treats empty string as valid (vacuously balanced) without a special branch — emerges naturally from the algorithm", "weight": 15 }
+    ]
+  }
+}
