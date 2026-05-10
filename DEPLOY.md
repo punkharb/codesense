@@ -81,16 +81,16 @@ Put a real cert in front (Caddy / Traefik / nginx + certbot).
 
 Required overrides for any non-local deploy (set in fly secrets, docker `--env-file`, or platform UI):
 
-| Var | Why |
-|---|---|
-| `JWT_SECRET` | Signed sessions. 32+ random bytes. **Never commit.** |
-| `PUBLIC_WEB_URL` | Used in magic-link emails. e.g. `https://codesense.fly.dev` |
-| `CORS_ORIGINS` | Comma-separated allowed origins. |
-| `AUTH_COOKIE_SECURE=1` | HTTPS-only cookie. |
-| `AI_PROVIDER=google` + `GOOGLE_GENERATIVE_AI_API_KEY` | Real scoring. Free Gemini tier 1500 req/day. |
-| `EMAIL_PROVIDER=resend` + `RESEND_API_KEY` + `EMAIL_FROM` | Real magic-link emails. Stub provider works for testing. |
-| `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET` + `STRIPE_PRICE_MONTHLY` + `STRIPE_PRICE_YEARLY` | Pro subscriptions. Skip if you don't sell yet. |
-| `SENTRY_DSN` | Error tracking. Optional. |
+| Var                                                                                            | Why                                                         |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `JWT_SECRET`                                                                                   | Signed sessions. 32+ random bytes. **Never commit.**        |
+| `PUBLIC_WEB_URL`                                                                               | Used in magic-link emails. e.g. `https://codesense.fly.dev` |
+| `CORS_ORIGINS`                                                                                 | Comma-separated allowed origins.                            |
+| `AUTH_COOKIE_SECURE=1`                                                                         | HTTPS-only cookie.                                          |
+| `AI_PROVIDER=google` + `GOOGLE_GENERATIVE_AI_API_KEY`                                          | Real scoring. Free Gemini tier 1500 req/day.                |
+| `EMAIL_PROVIDER=resend` + `RESEND_API_KEY` + `EMAIL_FROM`                                      | Real magic-link emails. Stub provider works for testing.    |
+| `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET` + `STRIPE_PRICE_MONTHLY` + `STRIPE_PRICE_YEARLY` | Pro subscriptions. Skip if you don't sell yet.              |
+| `SENTRY_DSN`                                                                                   | Error tracking. Optional.                                   |
 
 See `.env.example` for the full list.
 
