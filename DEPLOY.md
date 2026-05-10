@@ -1,93 +1,103 @@
-# Deploy — Fly.io
+# Deploy
 
-Single-container deploy: Hono API + Vite SPA built into one image, SQLite on persistent volume.
+## What ships automatically
 
-## One-time setup
+GitHub Actions does **two free things** on push to `main`:
 
-1. Install flyctl locally:
+1. **CI** (`.github/workflows/ci.yml`) — typecheck + lint + test + format gate.
+2. **Release image** (`.github/workflows/release.yml`) — builds a Docker image and pushes to `ghcr.io/punkharb/codesense:latest` (GitHub Container Registry, free for private repos).
 
-   ```
-   iwr https://fly.io/install.ps1 -useb | iex   # Windows
-   curl -L https://fly.io/install.sh | sh        # macOS/Linux
-   ```
+That image is the artifact. No CD target is wired by default — you pull it onto whatever host you pick.
 
-2. Authenticate:
+## Why no truly-free CD
 
-   ```
-   fly auth login
-   ```
+The app needs all of these at once:
 
-3. Create the app (matches `app = "codesense"` in `fly.toml`):
+- Long-running Node.js server
+- Persistent disk for SQLite (`/data/codesense.db`)
+- Python and Java binaries for the sandbox subprocess runners
 
-   ```
-   fly apps create codesense
-   ```
+Free static hosts (GitHub Pages, Vercel free, Cloudflare Pages) don't run any of that. Free serverless tiers (Workers, Lambda) can't keep SQLite file state and can't spawn subprocesses. Render free spins down with no persistent disk. Railway dropped its free tier. Realistically, hosting this is **$0-5/mo on Fly.io's tiny machine** — not literally free, but the closest thing.
 
-4. Create persistent volume for SQLite (matches `[[mounts]]`):
+## Pull and run the image
 
-   ```
-   fly volumes create codesense_data --region iad --size 1
-   ```
+Anywhere with Docker:
 
-5. Set production secrets (replace placeholders):
+```bash
+docker login ghcr.io -u <your-github-username>
+docker pull ghcr.io/punkharb/codesense:latest
 
-   ```
-   fly secrets set \
-     JWT_SECRET=$(openssl rand -hex 32) \
-     EMAIL_PROVIDER=resend \
-     RESEND_API_KEY=re_xxx \
-     EMAIL_FROM=hello@codesense.app \
-     SENTRY_DSN= \
-     STRIPE_SECRET_KEY=sk_live_xxx \
-     STRIPE_WEBHOOK_SECRET=whsec_xxx \
-     STRIPE_PRICE_MONTHLY=price_xxx \
-     STRIPE_PRICE_YEARLY=price_xxx \
-     AI_PROVIDER=google \
-     GOOGLE_GENERATIVE_AI_API_KEY=AIxxx
-   ```
-
-   Public, non-secret values (PORT, NODE_ENV, CORS_ORIGINS, PUBLIC_WEB_URL, AUTH_COOKIE_SECURE) live in `fly.toml [env]`.
-
-6. Generate a deploy token for GitHub Actions:
-
-   ```
-   fly tokens create deploy -x 999999h
-   ```
-
-   Copy the token, then in GitHub repo → **Settings → Secrets and variables → Actions → New repository secret**:
-   - Name: `FLY_API_TOKEN`
-   - Value: (paste token)
-
-## Deploy
-
-- **Manual** from local: `fly deploy`
-- **Automatic** on push to `main`: GitHub Actions workflow `.github/workflows/deploy.yml` runs CI then `flyctl deploy --remote-only`.
-- **Manual via GH**: Actions tab → Deploy → Run workflow.
-
-## Custom domain
-
-```
-fly certs create codesense.app
-fly certs create www.codesense.app
+docker run -d --name codesense \
+  -p 3000:3000 \
+  -e JWT_SECRET=$(openssl rand -hex 32) \
+  -e PUBLIC_WEB_URL=http://localhost:3000 \
+  -e CORS_ORIGINS=http://localhost:3000 \
+  -e AI_PROVIDER=mock \
+  -v codesense_data:/data \
+  ghcr.io/punkharb/codesense:latest
 ```
 
-Then update DNS (Fly shows the records to add). Update `fly.toml [env]`:
+Open `http://localhost:3000`.
 
-- `CORS_ORIGINS = "https://codesense.app"`
-- `PUBLIC_WEB_URL = "https://codesense.app"`
+## Optional: Fly.io ($0-5/mo tiny machine)
 
-Redeploy.
+The repo includes `fly.toml` ready for Fly.io. Steps:
 
-## Observability
+```bash
+fly auth login
+fly apps create codesense
+fly volumes create codesense_data --region iad --size 1
 
-- Live logs: `fly logs`
-- SSH into machine: `fly ssh console`
-- DB peek: `fly ssh console -C "ls -la /data"`
+fly secrets set \
+  JWT_SECRET=$(openssl rand -hex 32) \
+  PUBLIC_WEB_URL=https://codesense.fly.dev \
+  CORS_ORIGINS=https://codesense.fly.dev \
+  AUTH_COOKIE_SECURE=1
 
-## Backup
+fly deploy   # uses the same Dockerfile
+```
 
-The image bundles `pnpm db:backup`. Run on the running machine via SSH or schedule a daily Fly machine restart. (Future: GH Action that exports `/data/codesense.db` via `fly ssh sftp get`.)
+Fly's auto-stop machine will idle to ~$0 with no traffic. To wire CD via GitHub: add a deploy job calling `flyctl deploy --remote-only` with `FLY_API_TOKEN` secret. Not enabled by default.
+
+## Optional: self-host on any VPS
+
+```bash
+# On the VPS (Ubuntu/Debian):
+apt install -y docker.io
+docker login ghcr.io
+docker pull ghcr.io/punkharb/codesense:latest
+
+mkdir -p /opt/codesense/data
+docker run -d --name codesense --restart unless-stopped \
+  -p 80:3000 \
+  --env-file /opt/codesense/.env \
+  -v /opt/codesense/data:/data \
+  ghcr.io/punkharb/codesense:latest
+```
+
+Put a real cert in front (Caddy / Traefik / nginx + certbot).
+
+## Production env vars
+
+Required overrides for any non-local deploy (set in fly secrets, docker `--env-file`, or platform UI):
+
+| Var | Why |
+|---|---|
+| `JWT_SECRET` | Signed sessions. 32+ random bytes. **Never commit.** |
+| `PUBLIC_WEB_URL` | Used in magic-link emails. e.g. `https://codesense.fly.dev` |
+| `CORS_ORIGINS` | Comma-separated allowed origins. |
+| `AUTH_COOKIE_SECURE=1` | HTTPS-only cookie. |
+| `AI_PROVIDER=google` + `GOOGLE_GENERATIVE_AI_API_KEY` | Real scoring. Free Gemini tier 1500 req/day. |
+| `EMAIL_PROVIDER=resend` + `RESEND_API_KEY` + `EMAIL_FROM` | Real magic-link emails. Stub provider works for testing. |
+| `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET` + `STRIPE_PRICE_MONTHLY` + `STRIPE_PRICE_YEARLY` | Pro subscriptions. Skip if you don't sell yet. |
+| `SENTRY_DSN` | Error tracking. Optional. |
+
+See `.env.example` for the full list.
 
 ## Sandbox note
 
 Production uses `node:vm` for JS/TS execution and subprocesses for Python/Java. See `apps/api/src/services/sandbox/js-runner.ts`. Before scaling to public multi-tenant traffic, swap to `isolated-vm` (env flag `SANDBOX_MODE=isolated` reserved).
+
+## Backup
+
+`pnpm --filter api db:backup` writes daily/weekly snapshots to `data/backups/`. Schedule a host-side cron (or `fly ssh console -C "cd /app && node apps/api/dist/jobs/backup.js"`) to run nightly.
