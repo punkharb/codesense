@@ -7,9 +7,36 @@ GitHub Actions does **two free things** on push to `main`:
 1. **CI** (`.github/workflows/ci.yml`) — typecheck + lint + test + format gate.
 2. **Release image** (`.github/workflows/release.yml`) — builds a Docker image and pushes to `ghcr.io/punkharb/codesense:latest` (GitHub Container Registry, free for private repos).
 
-That image is the artifact. No CD target is wired by default — you pull it onto whatever host you pick.
+That image is the artifact. Render handles hosting (below).
 
-## Why no truly-free CD
+## Live demo on Render free
+
+`render.yaml` blueprint at repo root — auto-deploys from `main`.
+
+**One-time setup:**
+
+1. Sign up at [render.com](https://render.com) — no credit card needed for free plan.
+2. **New → Blueprint** → connect GitHub → pick `punkharb/codesense`.
+3. Render reads `render.yaml`, creates the service. First deploy: ~5 min.
+4. Once live, copy the URL Render assigns (e.g. `https://codesense.onrender.com`).
+5. In Render dashboard → service → **Environment** → set:
+   - `PUBLIC_WEB_URL` = `https://codesense.onrender.com`
+   - `CORS_ORIGINS` = `https://codesense.onrender.com`
+6. **Manual Deploy → Deploy latest commit** to redeploy with the values.
+
+After that: every push to `main` auto-deploys (Render watches the repo via webhook).
+
+**Free tier reality:**
+
+- App sleeps after 15 min idle. First hit after sleep takes ~30s to wake (cold start).
+- **No persistent disk.** SQLite at `/tmp/codesense.db` is wiped on every cold start / deploy. Users, submissions, battles, history — all reset.
+- 750 free build/run hours per month.
+- `EMAIL_PROVIDER=stub` — magic links log to Render's runtime logs (not real inbox). Sign-in still works: copy link from Render logs and paste in browser.
+- `AI_PROVIDER=mock` by default. Switch to `google` in dashboard with `GOOGLE_GENERATIVE_AI_API_KEY` for real scoring.
+
+Use Render free for **demo / showcase**, not real users. Move to paid disk + Fly / your VPS for production.
+
+## Why no truly-free always-on backend
 
 The app needs all of these at once:
 
@@ -17,7 +44,7 @@ The app needs all of these at once:
 - Persistent disk for SQLite (`/data/codesense.db`)
 - Python and Java binaries for the sandbox subprocess runners
 
-Free static hosts (GitHub Pages, Vercel free, Cloudflare Pages) don't run any of that. Free serverless tiers (Workers, Lambda) can't keep SQLite file state and can't spawn subprocesses. Render free spins down with no persistent disk. Railway dropped its free tier. Realistically, hosting this is **$0-5/mo on Fly.io's tiny machine** — not literally free, but the closest thing.
+Free static hosts (GitHub Pages, Vercel free, Cloudflare Pages) don't run any of that. Free serverless tiers (Workers, Lambda) can't keep SQLite file state and can't spawn subprocesses. Render free works but wipes data + spins down. Railway dropped its free tier. The realistic always-on path is **$0-5/mo on Fly.io's tiny machine** — not literally free, but the closest with persistence.
 
 ## Pull and run the image
 

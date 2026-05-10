@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: codesense
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /health
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Free tier has no persistent disk. /tmp is wiped on every cold start.
+      # Switch to a paid disk + DATABASE_FILE=/data/codesense.db when ready.
+      - key: DATABASE_FILE
+        value: /tmp/codesense.db
+      - key: LOG_LEVEL
+        value: info
+      - key: AI_PROVIDER
+        value: mock
+      - key: AUTH_COOKIE_SECURE
+        value: '1'
+      - key: AUTH_TTL_DAYS
+        value: '30'
+      - key: EMAIL_PROVIDER
+        value: stub
+      - key: SANDBOX_MODE
+        value: vm
+      # Render generates JWT_SECRET on first deploy and re-uses on subsequent ones.
+      - key: JWT_SECRET
+        generateValue: true
+      # Set these in the Render dashboard after first deploy with the real URL,
+      # e.g. https://codesense.onrender.com — sync:false leaves them user-managed.
+      - key: PUBLIC_WEB_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
