@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CodeSense</title>
+    <script>
+      // GitHub Pages SPA fallback: rewrite /<repo>/<path> to /<repo>/?p=<path>
+      // so the SPA can read it and replaceState into a clean URL.
+      (function () {
+        var segments = location.pathname.split('/').filter(Boolean);
+        var base = segments.length > 0 ? '/' + segments[0] + '/' : '/';
+        var rest = segments.slice(1).join('/');
+        var query = location.search.replace(/^\?/, '');
+        var hash = location.hash;
+        var redirect = base + '?p=' + encodeURIComponent(rest) + (query ? '&' + query : '') + hash;
+        location.replace(redirect);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

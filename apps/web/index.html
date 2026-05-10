@@ -30,6 +30,19 @@
     <meta name="twitter:image" content="/og-default.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Consume GitHub Pages 404.html SPA redirect: ?p=<path> → real URL.
+      (function () {
+        var u = new URL(location.href);
+        var p = u.searchParams.get('p');
+        if (p !== null) {
+          u.searchParams.delete('p');
+          var base = location.pathname.replace(/[^/]*$/, '');
+          var target = base + p + (u.search ? '?' + u.searchParams.toString() : '');
+          history.replaceState(null, '', target + location.hash);
+        }
+      })();
+    </script>
   </head>
   <body class="bg-background text-foreground antialiased">
     <div id="root"></div>

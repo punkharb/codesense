@@ -2,6 +2,23 @@
 
 The code judge that scores how you think. Solve curated problems or AI-generated ones, get a five-axis quality score, duel a friend in async battles.
 
+## Live demo
+
+- **GitHub Pages (frontend showcase):** [punkharb.github.io/codesense](https://punkharb.github.io/codesense/) — landing + `/docs/scoring` render. Sign-in / dashboard / battles fail (no API). Auto-deploys from `main` via `.github/workflows/pages.yml`.
+- **Render (full app, demo data):** instructions in [DEPLOY.md](./DEPLOY.md). Free tier — sleeps 15 min idle, SQLite wipes on restart, 30s cold start.
+
+## CI / CD (GitHub-only)
+
+Three workflows fire on every push to `main`:
+
+| Workflow      | What it does                                                          |
+| ------------- | --------------------------------------------------------------------- |
+| `ci.yml`      | typecheck · lint · test · format:check                                |
+| `release.yml` | builds Docker image, pushes to `ghcr.io/punkharb/codesense:latest`    |
+| `pages.yml`   | builds SPA with `VITE_BASE_PATH=/codesense/`, deploys to GitHub Pages |
+
+No external CD provider. Image is pull-and-run anywhere.
+
 ## Stack
 
 - **Web**: Vite 6 · React 19 · TypeScript · Tailwind v4 · TanStack Router/Query · Monaco Editor

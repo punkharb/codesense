@@ -163,4 +163,8 @@ const routeTree = rootRoute.addChildren([
   ]),
 ]);
 
-export const router = createRouter({ routeTree, defaultPreload: 'intent' });
+// Vite injects BASE_URL based on `base` in vite.config.ts. Strip trailing slash
+// so TanStack Router treats `/codesense` (Pages) and `/` (single-host) the same.
+const basepath = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
+
+export const router = createRouter({ routeTree, defaultPreload: 'intent', basepath });
