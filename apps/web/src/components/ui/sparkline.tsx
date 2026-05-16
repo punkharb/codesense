@@ -11,9 +11,7 @@ export function Sparkline({ data, w = 80, h = 24, color = 'var(--color-accent)' 
   const min = Math.min(...data, 0);
   const span = max - min || 1;
   const step = w / (data.length - 1 || 1);
-  const points = data
-    .map((v, i) => `${i * step},${h - ((v - min) / span) * h}`)
-    .join(' ');
+  const points = data.map((v, i) => `${i * step},${h - ((v - min) / span) * h}`).join(' ');
   return (
     <svg width={w} height={h}>
       <polyline

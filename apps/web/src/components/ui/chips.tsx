@@ -5,10 +5,13 @@ type PillTone = 'neutral' | 'accent' | 'success' | 'warn' | 'danger' | 'info' | 
 
 const PILL_TONES: Record<PillTone, string> = {
   neutral: 'bg-[var(--color-bg-3)] text-[var(--color-fg-2)] border-[var(--color-line-2)]',
-  accent: 'bg-[var(--color-accent-soft)] text-[var(--color-accent-hi)] border-[var(--color-accent)]/40',
-  success: 'bg-[var(--color-success-soft)] text-[var(--color-success)] border-[var(--color-success)]/30',
+  accent:
+    'bg-[var(--color-accent-soft)] text-[var(--color-accent-hi)] border-[var(--color-accent)]/40',
+  success:
+    'bg-[var(--color-success-soft)] text-[var(--color-success)] border-[var(--color-success)]/30',
   warn: 'bg-[var(--color-warn-soft)] text-[var(--color-warn)] border-[var(--color-warn)]/30',
-  danger: 'bg-[var(--color-danger-soft)] text-[var(--color-danger)] border-[var(--color-danger)]/30',
+  danger:
+    'bg-[var(--color-danger-soft)] text-[var(--color-danger)] border-[var(--color-danger)]/30',
   info: 'bg-[var(--color-info-soft)] text-[var(--color-info)] border-[var(--color-info)]/30',
   ghost: 'bg-transparent text-[var(--color-fg-3)] border-[var(--color-line-2)]',
 };

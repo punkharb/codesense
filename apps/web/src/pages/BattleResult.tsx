@@ -135,11 +135,36 @@ export function BattleResult() {
           <div className="flex flex-col gap-4">
             {(
               [
-                ['Correctness', mySubmission.qualityBreakdown.correctness, oppSubmission.qualityBreakdown.correctness, DIM_MAX.correctness],
-                ['Complexity', mySubmission.qualityBreakdown.complexity, oppSubmission.qualityBreakdown.complexity, DIM_MAX.complexity],
-                ['Readability', mySubmission.qualityBreakdown.readability, oppSubmission.qualityBreakdown.readability, DIM_MAX.readability],
-                ['Edge cases', mySubmission.qualityBreakdown.edgeCases, oppSubmission.qualityBreakdown.edgeCases, DIM_MAX.edgeCases],
-                ['Idiomatic', mySubmission.qualityBreakdown.idiomatic, oppSubmission.qualityBreakdown.idiomatic, DIM_MAX.idiomatic],
+                [
+                  'Correctness',
+                  mySubmission.qualityBreakdown.correctness,
+                  oppSubmission.qualityBreakdown.correctness,
+                  DIM_MAX.correctness,
+                ],
+                [
+                  'Complexity',
+                  mySubmission.qualityBreakdown.complexity,
+                  oppSubmission.qualityBreakdown.complexity,
+                  DIM_MAX.complexity,
+                ],
+                [
+                  'Readability',
+                  mySubmission.qualityBreakdown.readability,
+                  oppSubmission.qualityBreakdown.readability,
+                  DIM_MAX.readability,
+                ],
+                [
+                  'Edge cases',
+                  mySubmission.qualityBreakdown.edgeCases,
+                  oppSubmission.qualityBreakdown.edgeCases,
+                  DIM_MAX.edgeCases,
+                ],
+                [
+                  'Idiomatic',
+                  mySubmission.qualityBreakdown.idiomatic,
+                  oppSubmission.qualityBreakdown.idiomatic,
+                  DIM_MAX.idiomatic,
+                ],
               ] as Array<[string, number, number, number]>
             ).map(([label, me, opp, max]) => (
               <DuelBar key={label} label={label} me={me} opp={opp} max={max} won={me > opp} />
@@ -449,12 +474,7 @@ function BattlePlayerScore({
         )}
       >
         <Avatar name={name} size={48} online />
-        <div
-          className={cn(
-            'flex-1 flex flex-col gap-1',
-            align === 'right' && 'lg:items-end',
-          )}
-        >
+        <div className={cn('flex-1 flex flex-col gap-1', align === 'right' && 'lg:items-end')}>
           <div className="flex items-center gap-2">
             <span className="text-[16px] font-medium text-[var(--color-fg-1)]">{name}</span>
             {self && (

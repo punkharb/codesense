@@ -258,9 +258,7 @@ export function Result() {
 
       <ShareCard
         title={sub.problemTitle}
-        shareUrl={
-          typeof window !== 'undefined' ? `${window.location.origin}/result/${sub.id}` : ''
-        }
+        shareUrl={typeof window !== 'undefined' ? `${window.location.origin}/result/${sub.id}` : ''}
         ogUrl={`/api/og/result/${sub.id}`}
       />
 
@@ -301,9 +299,21 @@ function FeedbackItem({
   children: ReactNode;
 }) {
   const tones = {
-    warn: { bg: 'var(--color-warn-soft)', fg: 'var(--color-warn)', icon: <AlertTriangle size={12} /> },
-    success: { bg: 'var(--color-success-soft)', fg: 'var(--color-success)', icon: <Check size={12} /> },
-    danger: { bg: 'var(--color-danger-soft)', fg: 'var(--color-danger)', icon: <AlertTriangle size={12} /> },
+    warn: {
+      bg: 'var(--color-warn-soft)',
+      fg: 'var(--color-warn)',
+      icon: <AlertTriangle size={12} />,
+    },
+    success: {
+      bg: 'var(--color-success-soft)',
+      fg: 'var(--color-success)',
+      icon: <Check size={12} />,
+    },
+    danger: {
+      bg: 'var(--color-danger-soft)',
+      fg: 'var(--color-danger)',
+      icon: <AlertTriangle size={12} />,
+    },
   }[tone];
   return (
     <li className="flex gap-3">

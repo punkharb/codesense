@@ -16,13 +16,7 @@ const SIZES: Record<string, string> = {
   lg: 'h-9 px-3 text-[14px]',
 };
 
-export function BattleTimer({
-  startedAt,
-  budgetMs,
-  submittedAt,
-  label,
-  size = 'md',
-}: Props) {
+export function BattleTimer({ startedAt, budgetMs, submittedAt, label, size = 'md' }: Props) {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -73,8 +67,10 @@ export function BattleTimer({
   const TONES = {
     neutral: 'border-[var(--color-line-2)] bg-[var(--color-bg-2)] text-[var(--color-fg-1)]',
     warn: 'border-[var(--color-warn)]/50 bg-[var(--color-warn-soft)] text-[var(--color-warn)]',
-    danger: 'border-[var(--color-danger)]/60 bg-[var(--color-danger-soft)] text-[var(--color-danger)]',
-    success: 'border-[var(--color-success)]/50 bg-[var(--color-success-soft)] text-[var(--color-success)]',
+    danger:
+      'border-[var(--color-danger)]/60 bg-[var(--color-danger-soft)] text-[var(--color-danger)]',
+    success:
+      'border-[var(--color-success)]/50 bg-[var(--color-success-soft)] text-[var(--color-success)]',
   } as const;
 
   return (

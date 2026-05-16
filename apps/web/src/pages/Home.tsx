@@ -92,7 +92,8 @@ export function Home() {
           <div className="flex flex-col gap-6 stagger max-w-[820px]">
             <div className="flex items-center gap-2 rise-in">
               <Pill tone="ghost">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-fg-3)]" /> v0.4 — pre-release
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-fg-3)]" /> v0.4 —
+                pre-release
               </Pill>
               <Pill tone="accent">
                 <Flame size={10} /> ai-graded
@@ -107,8 +108,8 @@ export function Home() {
             </h1>
 
             <p className="text-[15px] text-[var(--color-fg-2)] max-w-[52ch] rise-in">
-              Solo training against an AI judge across five dimensions, or async 1v1 battles where the
-              AI calls the winner.
+              Solo training against an AI judge across five dimensions, or async 1v1 battles where
+              the AI calls the winner.
             </p>
 
             <div className="flex flex-wrap items-center gap-2 mt-1 rise-in">
@@ -322,9 +323,7 @@ export function Home() {
               ))}
             </div>
           )}
-          {curated.isError && (
-            <ErrorBanner error={curated.error} retry={() => curated.refetch()} />
-          )}
+          {curated.isError && <ErrorBanner error={curated.error} retry={() => curated.refetch()} />}
           {curated.data && (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {curated.data.map((p) => (
@@ -482,7 +481,15 @@ function ModeCard({ kind, title, sub, stats, onClick, accent }: ModeCardProps) {
   );
 }
 
-function TypedWord({ words, speed = 90, hold = 1400 }: { words: string[]; speed?: number; hold?: number }) {
+function TypedWord({
+  words,
+  speed = 90,
+  hold = 1400,
+}: {
+  words: string[];
+  speed?: number;
+  hold?: number;
+}) {
   const [i, setI] = useState(0);
   const [text, setText] = useState('');
   const [phase, setPhase] = useState<'type' | 'hold' | 'erase'>('type');
@@ -526,7 +533,15 @@ function TypedWord({ words, speed = 90, hold = 1400 }: { words: string[]; speed?
   );
 }
 
-function CountUp({ to, duration = 900, suffix }: { to: number; duration?: number; suffix?: string }) {
+function CountUp({
+  to,
+  duration = 900,
+  suffix,
+}: {
+  to: number;
+  duration?: number;
+  suffix?: string;
+}) {
   const [v, setV] = useState(0);
   const ref = useRef(0);
   useEffect(() => {
@@ -553,7 +568,17 @@ function CountUp({ to, duration = 900, suffix }: { to: number; duration?: number
   );
 }
 
-function HoverStat({ label, value, suffix, accent }: { label: string; value: number; suffix?: string; accent?: boolean }) {
+function HoverStat({
+  label,
+  value,
+  suffix,
+  accent,
+}: {
+  label: string;
+  value: number;
+  suffix?: string;
+  accent?: boolean;
+}) {
   return (
     <div className="hover-stat group flex flex-col gap-1 pr-6">
       <span className="text-[10px] uppercase tracking-[0.18em] text-[var(--color-fg-3)] font-mono group-hover:text-[var(--color-fg-2)] transition-colors">

@@ -1,15 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
-import {
-  History,
-  Home,
-  LogOut,
-  Settings,
-  Swords,
-  Target,
-  Trophy,
-  User,
-} from 'lucide-react';
+import { History, Home, LogOut, Settings, Swords, Target, Trophy, User } from 'lucide-react';
 import { useHistory } from '@/hooks/use-submissions';
 import { useDisplayName } from '@/hooks/use-display-name';
 import { useMe, useSignOut } from '@/hooks/use-me';
@@ -147,7 +138,16 @@ export function Sidebar({ onOpenCmd }: Props) {
 
 function SearchIcon() {
   return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" />
     </svg>

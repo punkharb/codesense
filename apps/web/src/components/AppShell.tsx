@@ -11,7 +11,8 @@ export function AppShell() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const loc = useLocation();
-  const isEdge = EDGE_PREFIXES.some((p) => loc.pathname.startsWith(p)) && !loc.pathname.endsWith('/result');
+  const isEdge =
+    EDGE_PREFIXES.some((p) => loc.pathname.startsWith(p)) && !loc.pathname.endsWith('/result');
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -32,10 +33,7 @@ export function AppShell() {
     <div className="flex h-screen overflow-hidden bg-[var(--color-bg-1)] text-[var(--color-fg-1)]">
       <Sidebar onOpenCmd={() => setCmdOpen(true)} />
       <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
-        <MobileTopBar
-          onOpenCmd={() => setCmdOpen(true)}
-          onOpenMenu={() => setMenuOpen(true)}
-        />
+        <MobileTopBar onOpenCmd={() => setCmdOpen(true)} onOpenMenu={() => setMenuOpen(true)} />
         <main id="main" className="flex-1 overflow-y-auto">
           {isEdge ? (
             <Outlet />

@@ -19,7 +19,8 @@ const SIZES: Record<string, string> = {
 const TONES = {
   neutral: 'border-[var(--color-line-2)] bg-[var(--color-bg-2)] text-[var(--color-fg-1)]',
   warn: 'border-[var(--color-warn)]/50 bg-[var(--color-warn-soft)] text-[var(--color-warn)]',
-  danger: 'border-[var(--color-danger)]/60 bg-[var(--color-danger-soft)] text-[var(--color-danger)]',
+  danger:
+    'border-[var(--color-danger)]/60 bg-[var(--color-danger-soft)] text-[var(--color-danger)]',
 };
 
 const fmt = (s: number) => {

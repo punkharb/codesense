@@ -98,8 +98,7 @@ export function Battle() {
 
   const submitted = me?.submittedAt != null;
   const expired = me ? me.remainingMs <= 0 : false;
-  const canSubmit =
-    !!me && !submitted && !expired && !submit.isPending && code.trim().length > 0;
+  const canSubmit = !!me && !submitted && !expired && !submit.isPending && code.trim().length > 0;
 
   const onSubmit = useCallback(() => {
     if (!canSubmit || !problem) return;
@@ -210,11 +209,7 @@ export function Battle() {
                   {them.submittedAt ? 'locked' : 'in match'}
                 </span>
               </div>
-              <Avatar
-                name={them.displayName ?? 'opp'}
-                size={32}
-                online={!them.submittedAt}
-              />
+              <Avatar name={them.displayName ?? 'opp'} size={32} online={!them.submittedAt} />
             </>
           ) : (
             <Button
@@ -376,10 +371,7 @@ export function Battle() {
 
           {submit.isError && (
             <div className="border-t border-[var(--color-line-2)] bg-[var(--color-bg-1)] p-3">
-              <BattleSubmitError
-                error={submit.error}
-                functionName={problem.functionName}
-              />
+              <BattleSubmitError error={submit.error} functionName={problem.functionName} />
             </div>
           )}
 
@@ -403,22 +395,14 @@ export function Battle() {
                   size="default"
                 >
                   <Send size={12} />
-                  {submitted
-                    ? 'Submitted'
-                    : expired
-                      ? 'Time expired'
-                      : 'Submit & lock'}
+                  {submitted ? 'Submitted' : expired ? 'Time expired' : 'Submit & lock'}
                 </Button>
               ) : (
                 <div className="inline-flex items-center gap-2 pl-3 pr-1 h-9 rounded-[var(--radius-md)] border border-[var(--color-warn)]/40 bg-[var(--color-warn-soft)]">
                   <span className="text-[12px] text-[var(--color-warn)] font-medium">
                     Lock submission?
                   </span>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => setShowSubmitConfirm(false)}
-                  >
+                  <Button size="sm" variant="ghost" onClick={() => setShowSubmitConfirm(false)}>
                     Cancel
                   </Button>
                   <Button
@@ -455,13 +439,7 @@ function fileFor(lang: Language): string {
   }
 }
 
-function BattleSubmitError({
-  error,
-  functionName,
-}: {
-  error: unknown;
-  functionName: string;
-}) {
+function BattleSubmitError({ error, functionName }: { error: unknown; functionName: string }) {
   if (error instanceof ApiRequestError && error.status === 422 && error.details) {
     const d = error.details as BattleTestsFailingDetails;
     const visibleFails = d.visibleResults.filter((r) => !r.passed);

@@ -77,8 +77,7 @@ export function CommandBar({ open, onClose }: Props) {
       label: s.problemTitle,
       hint: `Score ${s.qualityScore} · ${s.language}`,
       icon: <Layers size={14} />,
-      onSelect: () =>
-        navigate({ to: '/result/$submissionId', params: { submissionId: s.id } }),
+      onSelect: () => navigate({ to: '/result/$submissionId', params: { submissionId: s.id } }),
     }));
 
     const problems: Item[] = (curated.data ?? []).slice(0, 6).map((p) => ({

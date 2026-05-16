@@ -22,7 +22,11 @@ export function ScoreBar({ label, value, max, animate = true, delay = 0, sub }: 
   const pct = (v / max) * 100;
   const ratio = value / max;
   const color =
-    ratio >= 0.8 ? 'var(--color-accent)' : ratio >= 0.5 ? 'var(--color-warn)' : 'var(--color-danger)';
+    ratio >= 0.8
+      ? 'var(--color-accent)'
+      : ratio >= 0.5
+        ? 'var(--color-warn)'
+        : 'var(--color-danger)';
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between text-[12px]">
@@ -51,7 +55,13 @@ interface ScoreRingProps {
   animate?: boolean;
 }
 
-export function ScoreRing({ value, max = 100, size = 132, label = 'score', animate = true }: ScoreRingProps) {
+export function ScoreRing({
+  value,
+  max = 100,
+  size = 132,
+  label = 'score',
+  animate = true,
+}: ScoreRingProps) {
   const [v, setV] = useState(animate ? 0 : value);
   useEffect(() => {
     if (!animate) {
@@ -66,7 +76,11 @@ export function ScoreRing({ value, max = 100, size = 132, label = 'score', anima
   const dash = (v / max) * c;
   const ratio = value / max;
   const color =
-    ratio >= 0.8 ? 'var(--color-accent)' : ratio >= 0.5 ? 'var(--color-warn)' : 'var(--color-danger)';
+    ratio >= 0.8
+      ? 'var(--color-accent)'
+      : ratio >= 0.5
+        ? 'var(--color-warn)'
+        : 'var(--color-danger)';
   return (
     <div
       className="relative inline-flex flex-col items-center justify-center"

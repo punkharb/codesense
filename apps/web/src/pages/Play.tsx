@@ -2,11 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from '@tanstack/react-router';
 import { ChevronLeft, Code as CodeIcon, Send, Sparkles } from 'lucide-react';
 import type { Language, ProblemSource } from '@codesense/shared';
-import {
-  useCuratedProblem,
-  useGeneratedProblem,
-  useTranslateStarter,
-} from '@/hooks/use-problems';
+import { useCuratedProblem, useGeneratedProblem, useTranslateStarter } from '@/hooks/use-problems';
 import { useSubmit } from '@/hooks/use-submissions';
 import { useSubmitShortcut } from '@/hooks/use-shortcut';
 import { Skeleton } from '@/components/Skeleton';
@@ -248,10 +244,11 @@ export function Play() {
                         {problem.functionName}({JSON.stringify(t.input).slice(1, -1)})
                       </div>
                       <div className="ml-4 text-[var(--color-fg-3)]">
-                        → <span className="text-[var(--color-success)]">{JSON.stringify(t.expected)}</span>
-                        {t.description && (
-                          <span className="ml-2 italic">({t.description})</span>
-                        )}
+                        →{' '}
+                        <span className="text-[var(--color-success)]">
+                          {JSON.stringify(t.expected)}
+                        </span>
+                        {t.description && <span className="ml-2 italic">({t.description})</span>}
                       </div>
                     </div>
                   ))}
@@ -262,9 +259,8 @@ export function Play() {
             <div className="rounded-[var(--radius-md)] border border-[var(--color-info)]/30 bg-[var(--color-info-soft)] p-3 flex gap-3 text-[12.5px] text-[var(--color-info)]">
               <Sparkles size={14} className="mt-0.5 shrink-0" />
               <div>
-                Submission runs all{' '}
-                {problem.visibleTestCases.length + problem.hiddenTestCount} tests + AI
-                scoring across 5 dimensions.
+                Submission runs all {problem.visibleTestCases.length + problem.hiddenTestCount}{' '}
+                tests + AI scoring across 5 dimensions.
               </div>
             </div>
           </div>
@@ -282,9 +278,7 @@ export function Play() {
                 <CodeIcon size={11} />
                 {fileFor(language)}
                 {translate.isPending ? (
-                  <span className="ml-1 text-[10px] text-[var(--color-fg-3)]">
-                    translating…
-                  </span>
+                  <span className="ml-1 text-[10px] text-[var(--color-fg-3)]">translating…</span>
                 ) : (
                   <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)]" />
                 )}
