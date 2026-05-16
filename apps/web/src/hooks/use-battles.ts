@@ -28,7 +28,12 @@ export function useBattle(id: string, pollMs: number | false = 5000) {
     queryKey: ['battle', id],
     queryFn: () => api.getBattle(id),
     enabled: Boolean(id),
-    refetchInterval: pollMs,
+    refetchInterval: (query) => {
+      if (!pollMs) return false;
+      const status = query.state.data?.battle?.status;
+      if (status === 'complete' || status === 'expired') return false;
+      return pollMs;
+    },
   });
 }
 

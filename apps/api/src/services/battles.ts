@@ -19,6 +19,10 @@ import { applyBattleElo, type EloOutcome } from './elo.js';
 
 const DEFAULT_BUDGET_MS = 30 * 60_000;
 
+// In-memory mutex for resolveBattle. CLAUDE.md guarantees single-process server in Phase 0.
+// If we ever move to multi-process, swap this for a row-level claim or distributed lock.
+const resolving = new Map<string, Promise<void>>();
+
 export interface CreateBattleInput {
   hostSessionId: string;
   hostUserId?: string | null;
@@ -166,71 +170,92 @@ export async function submitToBattle(
 }
 
 async function resolveBattle(row: typeof schema.battles.$inferSelect): Promise<void> {
-  let hostFeedback = '';
-  let opponentFeedback = '';
-  let hostPassed = 0;
-  let opponentPassed = 0;
-  let totalTests = 0;
-
-  if (row.hostSubmissionId) {
-    const r = await db
-      .select()
-      .from(schema.submissions)
-      .where(eq(schema.submissions.id, row.hostSubmissionId))
-      .limit(1);
-    if (r[0]) {
-      const s = rowToSubmission(r[0]);
-      hostFeedback = s.feedback;
-      hostPassed = s.serverResults.passed;
-      totalTests = s.serverResults.passed + s.serverResults.failed;
-    }
-  }
-  if (row.opponentSubmissionId) {
-    const r = await db
-      .select()
-      .from(schema.submissions)
-      .where(eq(schema.submissions.id, row.opponentSubmissionId))
-      .limit(1);
-    if (r[0]) {
-      const s = rowToSubmission(r[0]);
-      opponentFeedback = s.feedback;
-      opponentPassed = s.serverResults.passed;
-    }
+  // Mutex: if another caller is already resolving this battle, await it and return.
+  // Prevents double adjudication (AI quota burn) and double ELO mutation on concurrent polls.
+  const existing = resolving.get(row.id);
+  if (existing) {
+    await existing;
+    return;
   }
 
-  const ai = getAIService();
-  const decision = await resolveWithAdjudicator(
-    {
-      hostSessionId: row.hostSessionId,
-      opponentSessionId: row.opponentSessionId ?? null,
-      hostScore: row.hostScore ?? 0,
-      opponentScore: row.opponentScore ?? 0,
-      hostSubmittedAt: row.hostSubmittedAt,
-      opponentSubmittedAt: row.opponentSubmittedAt,
-      hostFeedback,
-      opponentFeedback,
-      hostPassed,
-      opponentPassed,
-      totalTests,
-    },
-    (req) => ai.adjudicateBattle(req),
-  );
+  const task = (async () => {
+    // Re-read inside the lock in case status flipped between the caller's read and lock acquisition.
+    const fresh = await rowById(row.id);
+    if (!fresh || fresh.status === 'complete') return;
 
-  await db
-    .update(schema.battles)
-    .set({ status: decision.status, winnerSessionId: decision.winnerSessionId })
-    .where(eq(schema.battles.id, row.id));
+    let hostFeedback = '';
+    let opponentFeedback = '';
+    let hostPassed = 0;
+    let opponentPassed = 0;
+    let totalTests = 0;
 
-  if (decision.status === 'complete' && row.hostUserId && row.opponentUserId) {
-    let outcome: EloOutcome = 'draw';
-    if (decision.winnerSessionId === row.hostSessionId) outcome = 'host';
-    else if (decision.winnerSessionId === row.opponentSessionId) outcome = 'opponent';
-    await applyBattleElo({
-      battleId: row.id,
-      hostUserId: row.hostUserId,
-      opponentUserId: row.opponentUserId,
-      outcome,
-    });
+    if (fresh.hostSubmissionId) {
+      const r = await db
+        .select()
+        .from(schema.submissions)
+        .where(eq(schema.submissions.id, fresh.hostSubmissionId))
+        .limit(1);
+      if (r[0]) {
+        const s = rowToSubmission(r[0]);
+        hostFeedback = s.feedback;
+        hostPassed = s.serverResults.passed;
+        totalTests = s.serverResults.passed + s.serverResults.failed;
+      }
+    }
+    if (fresh.opponentSubmissionId) {
+      const r = await db
+        .select()
+        .from(schema.submissions)
+        .where(eq(schema.submissions.id, fresh.opponentSubmissionId))
+        .limit(1);
+      if (r[0]) {
+        const s = rowToSubmission(r[0]);
+        opponentFeedback = s.feedback;
+        opponentPassed = s.serverResults.passed;
+      }
+    }
+
+    const ai = getAIService();
+    const decision = await resolveWithAdjudicator(
+      {
+        hostSessionId: fresh.hostSessionId,
+        opponentSessionId: fresh.opponentSessionId ?? null,
+        hostScore: fresh.hostScore ?? 0,
+        opponentScore: fresh.opponentScore ?? 0,
+        hostSubmittedAt: fresh.hostSubmittedAt,
+        opponentSubmittedAt: fresh.opponentSubmittedAt,
+        hostFeedback,
+        opponentFeedback,
+        hostPassed,
+        opponentPassed,
+        totalTests,
+      },
+      (req) => ai.adjudicateBattle(req),
+    );
+
+    await db
+      .update(schema.battles)
+      .set({ status: decision.status, winnerSessionId: decision.winnerSessionId })
+      .where(eq(schema.battles.id, fresh.id));
+
+    if (decision.status === 'complete' && fresh.hostUserId && fresh.opponentUserId) {
+      let outcome: EloOutcome = 'draw';
+      if (decision.winnerSessionId === fresh.hostSessionId) outcome = 'host';
+      else if (decision.winnerSessionId === fresh.opponentSessionId) outcome = 'opponent';
+      await applyBattleElo({
+        battleId: fresh.id,
+        hostUserId: fresh.hostUserId,
+        opponentUserId: fresh.opponentUserId,
+        outcome,
+      });
+    }
+  })();
+
+  resolving.set(row.id, task);
+  try {
+    await task;
+  } finally {
+    resolving.delete(row.id);
   }
 }
 

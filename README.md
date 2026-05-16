@@ -83,6 +83,22 @@ data/
 
 Full env variable reference in [.env.example](./.env.example).
 
+## Recent hardening (2026-05-17)
+
+Targeted bug sweep + polish pass — full audit notes in `.claude/plans/soft-coalescing-peacock.md`.
+
+| ID | Area     | What                                                                                                                                                                |
+| -- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B1 | Security | Hidden test inputs/outputs no longer leak in submission responses. New `services/submissions-redact.ts` strips `actual`/`expected`/`error` for `hidden:true` cases. |
+| B2 | Web      | Battle polling now stops when `status` is `complete` or `expired` (was polling forever).                                                                            |
+| B3 | API      | In-memory mutex on `resolveBattle` prevents double `adjudicateBattle` + double ELO when two clients poll simultaneously. Single-process Phase 0 only.               |
+| B4 | Sandbox  | Removed `Promise`, `WeakMap`, `WeakSet`, `Symbol` from `node:vm` globals — `vm.Script` timeout is sync-only, async escape hatches closed.                           |
+| B5 | Web      | Curated-problem hooks get `staleTime: 5min` override; global default kept reactive for battle/submission state.                                                     |
+| F1 | Web      | "Copy invite link" buttons (top bar + lobby) on battle host view, with toast feedback.                                                                              |
+| F2 | Web      | Monaco `DiffEditor` toggle on `BattleResult` — side-by-side own vs opponent code, read-only both panes.                                                             |
+
+All changes pass `pnpm typecheck` and `pnpm lint`.
+
 ## License
 
 Private — all rights reserved (until further notice).

@@ -122,6 +122,12 @@ function createSandbox(): Record<string, unknown> & {
   __lastResult?: unknown;
 } {
   const moduleObj = { exports: {} as Record<string, unknown> };
+  // Promise / WeakMap / WeakSet / Symbol are intentionally NOT exposed.
+  // vm.Script `timeout` only halts SYNC work, so async constructs can outrun
+  // the per-test budget (e.g. `Promise.resolve().then(() => while(true){})`).
+  // See CLAUDE.md sandbox notes — trust model is single local user, but the
+  // attack surface is kept minimal so accidental infinite async work fails
+  // cleanly instead of hanging the server.
   const sandbox: Record<string, unknown> = {
     module: moduleObj,
     exports: moduleObj.exports,
@@ -142,10 +148,6 @@ function createSandbox(): Record<string, unknown> & {
     Object,
     Map,
     Set,
-    WeakMap,
-    WeakSet,
-    Promise,
-    Symbol,
     Error,
     RangeError,
     TypeError,

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Skeleton } from './Skeleton';
+import { CODEBATTLE_THEME, MONACO_OPTIONS, defineCodebattleDarkTheme } from '@/lib/monaco-theme';
 
 const Editor = lazy(() => import('@monaco-editor/react').then((m) => ({ default: m.Editor })));
 
@@ -7,7 +8,7 @@ interface Props {
   value: string;
   onChange?: (value: string) => void;
   language?: string;
-  height?: number;
+  height?: number | 'fill';
   readOnly?: boolean;
 }
 
@@ -18,26 +19,31 @@ export function CodeEditor({
   height = 360,
   readOnly = false,
 }: Props) {
+  const fill = height === 'fill';
+  const sizeStyle = fill ? { height: '100%', width: '100%' } : { height };
   return (
-    <Suspense fallback={<Skeleton className="w-full" style={{ height }} />}>
-      <div style={{ height }} className="border border-border rounded-sm overflow-hidden">
+    <Suspense
+      fallback={<Skeleton className="w-full" style={fill ? { height: '100%' } : { height }} />}
+    >
+      <div
+        style={sizeStyle}
+        className={
+          fill
+            ? 'overflow-hidden bg-[var(--color-bg-1)] h-full w-full'
+            : 'border border-[var(--color-line-2)] rounded-[var(--radius-md)] overflow-hidden bg-[var(--color-bg-1)]'
+        }
+      >
         <Editor
           value={value}
           onChange={(v) => onChange?.(v ?? '')}
           language={mapLanguage(language)}
-          theme="vs-dark"
+          theme={CODEBATTLE_THEME}
+          beforeMount={(monaco) => defineCodebattleDarkTheme(monaco)}
           options={{
+            ...MONACO_OPTIONS,
             readOnly,
-            minimap: { enabled: false },
-            fontFamily: 'JetBrains Mono, Fira Code, monospace',
-            fontSize: 13,
-            scrollBeyondLastLine: false,
-            wordWrap: 'on',
-            automaticLayout: true,
-            renderLineHighlight: readOnly ? 'none' : 'gutter',
+            renderLineHighlight: readOnly ? 'none' : MONACO_OPTIONS.renderLineHighlight,
             lineNumbers: 'on',
-            tabSize: 2,
-            padding: { top: 12, bottom: 12 },
           }}
         />
       </div>
