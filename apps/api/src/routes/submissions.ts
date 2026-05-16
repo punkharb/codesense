@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { submitSchema } from '../schemas/requests.js';
 import { getSubmissionForSession, scoreAndStoreSubmission } from '../services/submissions.js';
+import { redactSubmissionForClient } from '../services/submissions-redact.js';
 import { HttpError } from '../lib/http-error.js';
 import { parseJson } from '../lib/parse.js';
 import { limits } from '../middleware/rate-limit.js';
@@ -21,7 +22,7 @@ submissions.post('/', limits.submission, quota('submission'), async (c) => {
     code: body.code,
     language: body.language,
   });
-  return c.json(submission);
+  return c.json(redactSubmissionForClient(submission));
 });
 
 submissions.get('/:id', async (c) => {
@@ -32,5 +33,5 @@ submissions.get('/:id', async (c) => {
   const result = await getSubmissionForSession(subId, ident.sessionId);
   if (!result) throw new HttpError(404, 'submission_not_found', 'NOT_FOUND');
   if (!result.isOwner) throw new HttpError(403, 'forbidden', 'FORBIDDEN');
-  return c.json(result.submission);
+  return c.json(redactSubmissionForClient(result.submission));
 });

@@ -14,7 +14,7 @@ import { Profile } from './pages/Profile';
 import { Leaderboard } from './pages/Leaderboard';
 import { Pricing } from './pages/Pricing';
 import { SettingsBilling } from './pages/SettingsBilling';
-import { Sidebar } from './components/Sidebar';
+import { AppShell } from './components/AppShell';
 import { MarketingNav } from './components/marketing/MarketingNav';
 import { Footer } from './components/marketing/Footer';
 
@@ -39,16 +39,7 @@ const marketingLayoutRoute = createRoute({
 const appLayoutRoute = createRoute({
   getParentRoute: () => rootRoute,
   id: '_app',
-  component: () => (
-    <div className="min-h-screen flex">
-      <Sidebar />
-      <main id="main" className="flex-1 overflow-y-auto">
-        <div className="px-8 py-6">
-          <Outlet />
-        </div>
-      </main>
-    </div>
-  ),
+  component: AppShell,
 });
 
 const landingRoute = createRoute({

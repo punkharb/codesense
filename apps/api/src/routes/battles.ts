@@ -8,6 +8,7 @@ import {
   submitToBattle,
 } from '../services/battles.js';
 import { getSubmissionForSession } from '../services/submissions.js';
+import { redactSubmissionForClient } from '../services/submissions-redact.js';
 import { HttpError } from '../lib/http-error.js';
 import { parseJson } from '../lib/parse.js';
 import { limits } from '../middleware/rate-limit.js';
@@ -106,8 +107,8 @@ battles.get('/:id', async (c) => {
   return c.json({
     battle,
     problem,
-    hostSubmission,
-    opponentSubmission,
+    hostSubmission: hostSubmission ? redactSubmissionForClient(hostSubmission) : null,
+    opponentSubmission: opponentSubmission ? redactSubmissionForClient(opponentSubmission) : null,
     isHost,
     winner,
   });
