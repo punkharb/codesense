@@ -1,5 +1,7 @@
 # CodeSense
 
+![codesense — product screenshot](docs/screenshot.png)
+
 The code judge that scores how you think. Solve curated problems or AI-generated ones, get a five-axis quality score, duel a friend in async battles.
 
 ## Live demo
